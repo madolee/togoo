@@ -23,7 +23,7 @@ while True:
 #
 #
 #
-#         ff=open ("d:/pyson.txt","a")
+# ff=open ("d:/pyson.txt","a")
 # for line in range(1,24):
 # ff.write(f{tim[line]})
 # ff.write(￦n)

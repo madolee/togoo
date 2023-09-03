@@ -25,11 +25,11 @@ while True:
             val = val.encode('utf-8')
             ser.write(val)
             print("LED TURNED ON")
-      #     time.sleep(10)
+       # time.sleep(10)
 
         elif val == '0':
             val = val.encode('utf-8')
             ser.write(val)
             print("LED TURNED OFF")
-       #    time.sleep(0.5)
+         #   time.sleep(0.5)
 
