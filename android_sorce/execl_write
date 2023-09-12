@@ -1,0 +1,31 @@
+
+
+import pandas as pd
+import pymysql
+
+# DB 정보
+host = "localhost"
+user = "sumin"
+password = "mypass1!"
+database = "gnubord"
+
+# 엑셀 파일 불러오기
+df = pd.read_excel("[c:/soke/sheet1.xlsx]", nrows=1000)
+df = df.where(pd.notnull(df), None)
+print(df)
+
+# DB 연결
+conn = pymysql.connect(host=host, user=user, password=password, db=database)
+curs = conn.cursor(pymysql.cursors.DictCursor)
+
+# DB insert
+sql = "INSERT INTO [table1] ([clume], [컬럼1], ...) VALUES(%s, %s, ..., now())"
+
+for idx in range(len(df)):
+     curs.execute(sql, tuple(df.values[idx]))
+
+conn.commit()
+
+#종료
+curs.close()
+conn.close()

@@ -1,0 +1,9 @@
+import  numpy  as  np
+ff=open(arryt.txt)
+nn=np.full ((1000,1000,2500),77)
+ff.write(nn)
+ff.close()
+
+for  i in range (1,1000):
+  print (nn[i][10][2500])
+   

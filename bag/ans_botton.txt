@@ -1,0 +1,24 @@
+public class MainActivity extends AppCompatActivity {
+@override
+protected void onCreate(Bundle savedInstanceState) {
+super. onCreate (savedInstanceState);
+
+setContentView (R. Layout. activity_main) ;
+
+Button btn1 = (Button) findViewById(R. id.btn1);
+Button btn2 = (Button) findViewById(R. id.btn2);
+btn1. setOnClickListener (new View. OnClickListener() {
+
+@override
+ublic void onClick(View view) {
+Intent intent = new Intent (Intent. ACTION_VIEW, Uri.parse ("https://kong-99. tistory.com/")) ;
+startActivity (intent) ;
+}
+}};
+btn2. setOnClickListener(new View. OnClickListener() {
+@Override
+public void onClick (View view) {
+Intent intent = new Intent (Intent. ACTION_VIEW, Uri.parse ("https://www.daum. net/"));
+startActivity(intent);
+}
+}};

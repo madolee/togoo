@@ -1,0 +1,47 @@
+use mysql;
+create user  'sumin'@'%'  identified by  'mypass1!';  
+
+create user sumin;  
+
+
+mysql > INSERT INTO user (Host, User, Password) VALUES ('%', '계정아이디', password('비밀번호'));
+mysql > FLUSH privileges;
+
+
+mysql > drop user '사용자ID'@localhost;        // 사용자 삭제
+mysql >  delete from user where user = '사용자ID';            // 사용자 삭제
+
+create database  gnubord   default character set utf8;
+
+drop database DB명;              // 데이터베이스 삭제
+
+
+mysql> GRANT ALL privileges ON   gnubord  .* TO  sumin@'%'  ;
+
+mysql > grant all privileges on  'sumin'.* to  userid@'%'  identified by '비밀번호'  ;    //모든 원격지에서 접속 권한 추가  
+CREATE TABLE member_table (
+ seq        INT NOT NULL AUTO_INCREMENT,
+ mb_id     VARCHAR(20),
+ mb_pw    VARCHAR(20),
+ address   VARCHAR(50),
+ mb_tell    VARCHAR(50),  
+  PRIMARY KEY(seq)
+) ENGINE=MYISAM CHARSET=utf8;
+
+shell command
+
+\sql
+\connect --mysql sumin@localhost:3306
+
+------------------------
+INSERT INTO member_table (mb_id, mb_pw, address, mb_tell)
+	   	    VALUE('build', 'build1',  '서울특별시 강남구 도곡동', '010-1234-1234');
+
+
+
+use mysql;
+create user  'sumin'@'%'  identified by  'mypass1!';  
+
+create database  gnubord   default character set utf8;
+ GRANT ALL privileges ON   gnubord  .* TO  sumin@'%'  ;
+flush privileges;      
